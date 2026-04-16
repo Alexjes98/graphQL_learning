@@ -1,0 +1,14 @@
+enum UserRole {
+  RECRUITER
+  APPLICANT
+}
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  role: UserRole!
+  createdAt: String!
+  postedJobs: [Job!]!
+  applications: [Application!]!
+}

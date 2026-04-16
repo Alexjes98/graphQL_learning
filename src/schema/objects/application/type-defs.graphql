@@ -1,0 +1,14 @@
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+type Application {
+  id: ID!
+  job: Job!
+  applicant: User!
+  coverLetter: String
+  status: ApplicationStatus!
+  createdAt: String!
+}

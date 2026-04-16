@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  RECRUITER
+  APPLICANT
+}
+
+enum JobStatus {
+  OPEN
+  CLOSED
+}
+
+enum ApplicationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  role         UserRole
+  createdAt    DateTime      @default(now())
+  postedJobs   Job[]         @relation("PostedJobs")
+  applications Application[] @relation("UserApplications")
+}
+
+model Job {
+  id           String        @id @default(uuid())
+  title        String
+  description  String
+  company      String
+  location     String
+  status       JobStatus     @default(OPEN)
+  postedById   String
+  postedBy     User          @relation("PostedJobs", fields: [postedById], references: [id])
+  applications Application[] @relation("JobApplications")
+  createdAt    DateTime      @default(now())
+}
+
+model Application {
+  id          String            @id @default(uuid())
+  jobId       String
+  job         Job               @relation("JobApplications", fields: [jobId], references: [id])
+  applicantId String
+  applicant   User              @relation("UserApplications", fields: [applicantId], references: [id])
+  coverLetter String?
+  status      ApplicationStatus @default(PENDING)
+  createdAt   DateTime          @default(now())
+
+  @@unique([jobId, applicantId])
+}

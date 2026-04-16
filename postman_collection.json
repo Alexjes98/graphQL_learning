@@ -1,0 +1,415 @@
+{
+  "info": {
+    "name": "GraphQL Job Board API",
+    "description": "Complete collection for testing the GraphQL Job Board API with users, jobs, and applications",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create Recruiter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreateUser($input: CreateUserInput!) { createUser(input: $input) { id name email role createdAt } }\",\n  \"variables\": {\n    \"input\": {\n      \"name\": \"John Recruiter\",\n      \"email\": \"john@company.com\",\n      \"role\": \"RECRUITER\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Create Applicant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreateUser($input: CreateUserInput!) { createUser(input: $input) { id name email role createdAt } }\",\n  \"variables\": {\n    \"input\": {\n      \"name\": \"Jane Applicant\",\n      \"email\": \"jane@email.com\",\n      \"role\": \"APPLICANT\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetUsers { users { id name email role createdAt postedJobs { id title } applications { id status } } }\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetUser($id: ID!) { user(id: $id) { id name email role createdAt postedJobs { id title company } applications { id status job { title } } } }\",\n  \"variables\": {\n    \"id\": \"REPLACE_WITH_USER_ID\"\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "item": [
+        {
+          "name": "Create Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreateJob($input: CreateJobInput!) { createJob(input: $input) { id title description company location status createdAt postedBy { name email } } }\",\n  \"variables\": {\n    \"input\": {\n      \"title\": \"Senior Software Engineer\",\n      \"description\": \"We are looking for an experienced software engineer to join our team.\",\n      \"company\": \"Tech Corp\",\n      \"location\": \"San Francisco, CA\",\n      \"postedById\": \"REPLACE_WITH_RECRUITER_ID\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Create Frontend Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreateJob($input: CreateJobInput!) { createJob(input: $input) { id title description company location status createdAt } }\",\n  \"variables\": {\n    \"input\": {\n      \"title\": \"Frontend Developer\",\n      \"description\": \"Looking for a React expert with 3+ years experience.\",\n      \"company\": \"Startup Inc\",\n      \"location\": \"Remote\",\n      \"postedById\": \"REPLACE_WITH_RECRUITER_ID\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Get All Jobs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetJobs { jobs { id title company location status createdAt postedBy { name email } applications { id status applicant { name } } } }\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Get Open Jobs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetJobs($status: JobStatus) { jobs(status: $status) { id title company location status createdAt } }\",\n  \"variables\": {\n    \"status\": \"OPEN\"\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Get Job by ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetJob($id: ID!) { job(id: $id) { id title description company location status createdAt postedBy { name email role } applications { id status createdAt applicant { name email } coverLetter } } }\",\n  \"variables\": {\n    \"id\": \"REPLACE_WITH_JOB_ID\"\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Update Job Status to CLOSED",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation UpdateJobStatus($input: UpdateJobStatusInput!) { updateJobStatus(input: $input) { id title status } }\",\n  \"variables\": {\n    \"input\": {\n      \"id\": \"REPLACE_WITH_JOB_ID\",\n      \"status\": \"CLOSED\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Applications",
+      "item": [
+        {
+          "name": "Apply to Job (with cover letter)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation ApplyToJob($input: ApplyToJobInput!) { applyToJob(input: $input) { id status createdAt coverLetter job { title company } applicant { name email } } }\",\n  \"variables\": {\n    \"input\": {\n      \"jobId\": \"REPLACE_WITH_JOB_ID\",\n      \"applicantId\": \"REPLACE_WITH_APPLICANT_ID\",\n      \"coverLetter\": \"I am very interested in this position and believe my skills align perfectly with your requirements.\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Apply to Job (no cover letter)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation ApplyToJob($input: ApplyToJobInput!) { applyToJob(input: $input) { id status createdAt job { title } applicant { name } } }\",\n  \"variables\": {\n    \"input\": {\n      \"jobId\": \"REPLACE_WITH_JOB_ID\",\n      \"applicantId\": \"REPLACE_WITH_APPLICANT_ID\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Get All Applications",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetApplications { applications { id status createdAt coverLetter job { title company } applicant { name email } } }\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Get Applications by Job",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetApplicationsByJob($jobId: ID!) { applicationsByJob(jobId: $jobId) { id status createdAt applicant { name email } coverLetter } }\",\n  \"variables\": {\n    \"jobId\": \"REPLACE_WITH_JOB_ID\"\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Get Applications by Applicant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetApplicationsByApplicant($applicantId: ID!) { applicationsByApplicant(applicantId: $applicantId) { id status createdAt job { title company location } coverLetter } }\",\n  \"variables\": {\n    \"applicantId\": \"REPLACE_WITH_APPLICANT_ID\"\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Accept Application",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation UpdateApplicationStatus($input: UpdateApplicationStatusInput!) { updateApplicationStatus(input: $input) { id status job { title } applicant { name email } } }\",\n  \"variables\": {\n    \"input\": {\n      \"id\": \"REPLACE_WITH_APPLICATION_ID\",\n      \"status\": \"ACCEPTED\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        },
+        {
+          "name": "Reject Application",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation UpdateApplicationStatus($input: UpdateApplicationStatusInput!) { updateApplicationStatus(input: $input) { id status job { title } applicant { name email } } }\",\n  \"variables\": {\n    \"input\": {\n      \"id\": \"REPLACE_WITH_APPLICATION_ID\",\n      \"status\": \"REJECTED\"\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/graphql",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["graphql"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
